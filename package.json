@@ -1,0 +1,28 @@
+{
+  "name": "n8n-offline-tests",
+  "version": "0.1.0",
+  "description": "Tests the Code nodes of an n8n workflow offline: old and new version on the same cases, then takes rules out one at a time and names the ones no case notices.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "n8n-offline-tests": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc",
+    "check": "npm run typecheck && npm test",
+    "real": "node real/ask.ts"
+  },
+  "dependencies": {
+    "acorn": "^8.19.2",
+    "luxon": "^3.7.2"
+  },
+  "devDependencies": {
+    "@types/luxon": "^3.7.6",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

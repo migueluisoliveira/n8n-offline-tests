@@ -1,0 +1,911 @@
+{
+  "n8n": "2.40.7",
+  "answers": {
+    "unknown node": {
+      "stops": "Referenced node doesn't exist"
+    },
+    "unknown node, caught": {
+      "items": [
+        {
+          "threw": "Referenced node doesn't exist"
+        }
+      ]
+    },
+    "unknown node, isExecuted": {
+      "items": [
+        {
+          "threw": "Referenced node doesn't exist"
+        }
+      ]
+    },
+    "unknown node, with ?.": {
+      "items": [
+        {
+          "threw": "Referenced node doesn't exist"
+        }
+      ]
+    },
+    "node that did not run": {
+      "stops": "Node 'Never' hasn't been executed"
+    },
+    "node that did not run, caught": {
+      "items": [
+        {
+          "threw": "Node 'Never' hasn't been executed"
+        }
+      ]
+    },
+    "node that did not run, all": {
+      "items": [
+        {
+          "threw": "Node 'Never' hasn't been executed"
+        }
+      ]
+    },
+    "node that did not run, isExecuted": {
+      "items": [
+        {
+          "v": false
+        }
+      ]
+    },
+    "node that ran, isExecuted": {
+      "items": [
+        {
+          "v": true
+        }
+      ]
+    },
+    "node that gave nothing": {
+      "items": [
+        {
+          "v": [
+            "undefined",
+            0,
+            true
+          ]
+        }
+      ]
+    },
+    "misspelled method": {
+      "items": [
+        {
+          "threw": "$(...).frist is not a function"
+        }
+      ]
+    },
+    "first, last, all": {
+      "items": [
+        {
+          "v": [
+            1,
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    "input": {
+      "items": [
+        {
+          "v": [
+            2,
+            1,
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    "itemMatching": {
+      "items": [
+        {
+          "v": 2
+        }
+      ]
+    },
+    "item, all at once": {
+      "items": [
+        {
+          "v": 1
+        }
+      ]
+    },
+    "item of a single one, all at once": {
+      "items": [
+        {
+          "v": 5
+        }
+      ]
+    },
+    "$input.item, all at once": {
+      "items": [
+        {
+          "v": 1
+        }
+      ]
+    },
+    "$json, all at once": {
+      "items": [
+        {
+          "v": 1
+        }
+      ]
+    },
+    "$itemIndex, all at once": {
+      "items": [
+        {
+          "v": 0
+        }
+      ]
+    },
+    "$node": {
+      "items": [
+        {
+          "v": 5
+        }
+      ]
+    },
+    "$node, unknown": {
+      "items": [
+        {
+          "threw": "Referenced node doesn't exist"
+        }
+      ]
+    },
+    "$items": {
+      "items": [
+        {
+          "v": 2
+        }
+      ]
+    },
+    "changing the input stays inside": {
+      "items": [
+        {
+          "v": 77,
+          "seed": 1
+        }
+      ]
+    },
+    "not changed by the node before": {
+      "items": [
+        {
+          "v": 1
+        }
+      ]
+    },
+    "a change to another node stays": {
+      "items": [
+        {
+          "v": 9
+        }
+      ]
+    },
+    "gives an object": {
+      "items": [
+        {
+          "a": 1
+        }
+      ]
+    },
+    "gives an object with json": {
+      "items": [
+        {
+          "a": 1
+        }
+      ]
+    },
+    "gives plain objects": {
+      "items": [
+        {
+          "a": 1
+        },
+        {
+          "a": 2
+        }
+      ]
+    },
+    "gives an extra key": {
+      "stops": "Invalid output format"
+    },
+    "gives one item without json": {
+      "stops": "Unknown top-level item key: b"
+    },
+    "gives text": {
+      "stops": "Code doesn't return items properly"
+    },
+    "gives numbers": {
+      "stops": "Code doesn't return items properly"
+    },
+    "gives null": {
+      "items": []
+    },
+    "gives nothing back": {
+      "stops": "Code doesn't return items properly"
+    },
+    "gives an empty list": {
+      "items": []
+    },
+    "gives a list as json": {
+      "stops": "A 'json' property isn't an object"
+    },
+    "gives text as json": {
+      "stops": "A 'json' property isn't an object"
+    },
+    "gives null as json": {
+      "stops": "A 'json' property isn't an object"
+    },
+    "gives values JSON does not have": {
+      "items": [
+        {
+          "date": "1970-01-01T00:00:00.000Z",
+          "nan": null,
+          "map": {}
+        }
+      ]
+    },
+    "gives a luxon date": {
+      "items": [
+        {
+          "at": "2026-12-01T10:00:00.000Z"
+        }
+      ]
+    },
+    "await": {
+      "items": [
+        {
+          "v": 3
+        }
+      ]
+    },
+    "throws": {
+      "stops": "cut off"
+    },
+    "gives an empty item": {
+      "stops": "Inconsistent item format"
+    },
+    "gives a paired item": {
+      "items": [
+        {
+          "a": 1
+        }
+      ]
+    },
+    "gives a list in a list": {
+      "stops": "Code doesn't return items properly"
+    },
+    "gives null in a list": {
+      "stops": "Code doesn't return items properly"
+    },
+    "gives a date as json": {
+      "stops": "A 'json' property isn't an object"
+    },
+    "each: reading": {
+      "items": [
+        {
+          "n": 1,
+          "i": 0,
+          "input": 1,
+          "seed": 1,
+          "one": 5
+        },
+        {
+          "n": 2,
+          "i": 1,
+          "input": 2,
+          "seed": 2,
+          "one": 5
+        }
+      ]
+    },
+    "each: gives a plain object": {
+      "items": [
+        {
+          "n": 1
+        },
+        {
+          "n": 2
+        }
+      ]
+    },
+    "each: gives a list": {
+      "stops": "A 'json' property isn't an object"
+    },
+    "each: leaves one out": {
+      "items": [
+        {
+          "n": 2
+        }
+      ]
+    },
+    "each: gives nothing back": {
+      "items": []
+    },
+    "each: gives text": {
+      "stops": "A 'json' property isn't an object"
+    },
+    "each: gives an extra key": {
+      "items": [
+        {
+          "a": 1
+        },
+        {
+          "a": 1
+        }
+      ]
+    },
+    "each: $input.all": {
+      "stops": "Can't use .all() here"
+    },
+    "each: $input.first": {
+      "stops": "Can't use .first() here"
+    },
+    "each: $input.last": {
+      "stops": "Can't use .last() here"
+    },
+    "each: gives a number": {
+      "stops": "A 'json' property isn't an object"
+    },
+    "each: gives text as json": {
+      "stops": "A 'json' property isn't an object"
+    },
+    "each: items": {
+      "items": [
+        {
+          "v": "undefined",
+          "item": "object"
+        },
+        {
+          "v": "undefined",
+          "item": "object"
+        }
+      ]
+    },
+    "require": {
+      "items": [
+        {
+          "threw": "Module 'fs' is disallowed"
+        }
+      ]
+    },
+    "new Function": {
+      "items": [
+        {
+          "v": 1
+        }
+      ]
+    },
+    "date, today, zone": {
+      "items": [
+        {
+          "v": [
+            "DateTime",
+            "T00:00:00",
+            "Europe/Lisbon",
+            "Europe/Lisbon",
+            "Snippets"
+          ]
+        }
+      ]
+    },
+    "static data": {
+      "items": [
+        {
+          "v": 0
+        }
+      ]
+    },
+    "this": {
+      "items": [
+        {
+          "v": "function"
+        }
+      ]
+    },
+    "typeof fetch": {
+      "items": [
+        {
+          "v": "undefined"
+        }
+      ]
+    },
+    "typeof process": {
+      "items": [
+        {
+          "v": "undefined"
+        }
+      ]
+    },
+    "typeof URL": {
+      "items": [
+        {
+          "v": "undefined"
+        }
+      ]
+    },
+    "typeof URLSearchParams": {
+      "items": [
+        {
+          "v": "undefined"
+        }
+      ]
+    },
+    "typeof structuredClone": {
+      "items": [
+        {
+          "v": "undefined"
+        }
+      ]
+    },
+    "typeof crypto": {
+      "items": [
+        {
+          "v": "undefined"
+        }
+      ]
+    },
+    "typeof AbortController": {
+      "items": [
+        {
+          "v": "undefined"
+        }
+      ]
+    },
+    "typeof performance": {
+      "items": [
+        {
+          "v": "undefined"
+        }
+      ]
+    },
+    "typeof queueMicrotask": {
+      "items": [
+        {
+          "v": "undefined"
+        }
+      ]
+    },
+    "typeof global": {
+      "items": [
+        {
+          "v": "object"
+        }
+      ]
+    },
+    "typeof module": {
+      "items": [
+        {
+          "v": "object"
+        }
+      ]
+    },
+    "typeof exports": {
+      "items": [
+        {
+          "v": "undefined"
+        }
+      ]
+    },
+    "typeof Buffer": {
+      "items": [
+        {
+          "v": "function"
+        }
+      ]
+    },
+    "typeof btoa": {
+      "items": [
+        {
+          "v": "function"
+        }
+      ]
+    },
+    "typeof atob": {
+      "items": [
+        {
+          "v": "function"
+        }
+      ]
+    },
+    "typeof TextEncoder": {
+      "items": [
+        {
+          "v": "function"
+        }
+      ]
+    },
+    "typeof TextDecoder": {
+      "items": [
+        {
+          "v": "function"
+        }
+      ]
+    },
+    "typeof console": {
+      "items": [
+        {
+          "v": "object"
+        }
+      ]
+    },
+    "typeof Intl": {
+      "items": [
+        {
+          "v": "object"
+        }
+      ]
+    },
+    "typeof WebAssembly": {
+      "items": [
+        {
+          "v": "object"
+        }
+      ]
+    },
+    "typeof require": {
+      "items": [
+        {
+          "v": "function"
+        }
+      ]
+    },
+    "typeof setTimeout": {
+      "items": [
+        {
+          "v": "function"
+        }
+      ]
+    },
+    "typeof setInterval": {
+      "items": [
+        {
+          "v": "function"
+        }
+      ]
+    },
+    "typeof setImmediate": {
+      "items": [
+        {
+          "v": "function"
+        }
+      ]
+    },
+    "typeof clearTimeout": {
+      "items": [
+        {
+          "v": "function"
+        }
+      ]
+    },
+    "typeof FormData": {
+      "items": [
+        {
+          "v": "function"
+        }
+      ]
+    },
+    "typeof Blob": {
+      "items": [
+        {
+          "v": "undefined"
+        }
+      ]
+    },
+    "typeof DateTime": {
+      "items": [
+        {
+          "v": "function"
+        }
+      ]
+    },
+    "typeof Duration": {
+      "items": [
+        {
+          "v": "function"
+        }
+      ]
+    },
+    "typeof Interval": {
+      "items": [
+        {
+          "v": "function"
+        }
+      ]
+    },
+    "typeof $now": {
+      "items": [
+        {
+          "v": "object"
+        }
+      ]
+    },
+    "typeof $today": {
+      "items": [
+        {
+          "v": "object"
+        }
+      ]
+    },
+    "typeof $input": {
+      "items": [
+        {
+          "v": "object"
+        }
+      ]
+    },
+    "typeof $json": {
+      "items": [
+        {
+          "v": "object"
+        }
+      ]
+    },
+    "typeof $items": {
+      "items": [
+        {
+          "v": "function"
+        }
+      ]
+    },
+    "typeof $node": {
+      "items": [
+        {
+          "v": "object"
+        }
+      ]
+    },
+    "typeof $itemIndex": {
+      "items": [
+        {
+          "v": "number"
+        }
+      ]
+    },
+    "typeof $workflow": {
+      "items": [
+        {
+          "v": "object"
+        }
+      ]
+    },
+    "typeof $getWorkflowStaticData": {
+      "items": [
+        {
+          "v": "function"
+        }
+      ]
+    },
+    "typeof helpers": {
+      "items": [
+        {
+          "v": "object"
+        }
+      ]
+    },
+    "typeof $helpers": {
+      "items": [
+        {
+          "v": "undefined"
+        }
+      ]
+    },
+    "typeof $binary": {
+      "items": [
+        {
+          "v": "undefined"
+        }
+      ]
+    },
+    "typeof $data": {
+      "items": [
+        {
+          "v": "undefined"
+        }
+      ]
+    },
+    "typeof $env": {
+      "items": [
+        {
+          "v": "object"
+        }
+      ]
+    },
+    "typeof $vars": {
+      "items": [
+        {
+          "v": "object"
+        }
+      ]
+    },
+    "typeof $secrets": {
+      "items": [
+        {
+          "v": "undefined"
+        }
+      ]
+    },
+    "typeof $execution": {
+      "items": [
+        {
+          "v": "object"
+        }
+      ]
+    },
+    "typeof $executionId": {
+      "items": [
+        {
+          "v": "string"
+        }
+      ]
+    },
+    "typeof $runIndex": {
+      "items": [
+        {
+          "v": "number"
+        }
+      ]
+    },
+    "typeof $prevNode": {
+      "items": [
+        {
+          "v": "object"
+        }
+      ]
+    },
+    "typeof $mode": {
+      "items": [
+        {
+          "v": "string"
+        }
+      ]
+    },
+    "typeof $nodeId": {
+      "items": [
+        {
+          "v": "string"
+        }
+      ]
+    },
+    "typeof $nodeVersion": {
+      "items": [
+        {
+          "v": "number"
+        }
+      ]
+    },
+    "typeof $parameter": {
+      "items": [
+        {
+          "v": "object"
+        }
+      ]
+    },
+    "typeof $self": {
+      "items": [
+        {
+          "v": "object"
+        }
+      ]
+    },
+    "typeof $resumeWebhookUrl": {
+      "items": [
+        {
+          "v": "string"
+        }
+      ]
+    },
+    "typeof $webhookId": {
+      "items": [
+        {
+          "v": "undefined"
+        }
+      ]
+    },
+    "typeof $position": {
+      "items": [
+        {
+          "v": "number"
+        }
+      ]
+    },
+    "typeof $jmespath": {
+      "items": [
+        {
+          "v": "function"
+        }
+      ]
+    },
+    "typeof $jmesPath": {
+      "items": [
+        {
+          "v": "function"
+        }
+      ]
+    },
+    "typeof $evaluateExpression": {
+      "items": [
+        {
+          "v": "function"
+        }
+      ]
+    },
+    "typeof $getNodeParameter": {
+      "items": [
+        {
+          "v": "undefined"
+        }
+      ]
+    },
+    "typeof $getPairedItem": {
+      "items": [
+        {
+          "v": "function"
+        }
+      ]
+    },
+    "typeof $fromAI": {
+      "items": [
+        {
+          "v": "function"
+        }
+      ]
+    },
+    "typeof $agentInfo": {
+      "items": [
+        {
+          "v": "undefined"
+        }
+      ]
+    },
+    "typeof $thisItem": {
+      "items": [
+        {
+          "v": "undefined"
+        }
+      ]
+    },
+    "typeof $thisItemIndex": {
+      "items": [
+        {
+          "v": "number"
+        }
+      ]
+    },
+    "typeof $thisRunIndex": {
+      "items": [
+        {
+          "v": "number"
+        }
+      ]
+    },
+    "typeof $if": {
+      "items": [
+        {
+          "v": "undefined"
+        }
+      ]
+    },
+    "typeof $max": {
+      "items": [
+        {
+          "v": "undefined"
+        }
+      ]
+    },
+    "typeof $ifEmpty": {
+      "items": [
+        {
+          "v": "undefined"
+        }
+      ]
+    },
+    "typeof $notAName": {
+      "items": [
+        {
+          "v": "undefined"
+        }
+      ]
+    }
+  }
+}
