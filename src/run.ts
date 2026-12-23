@@ -187,7 +187,7 @@ function runOnce(workflow: Workflow, code: string, situation: Situation, input: 
   if (instant !== undefined) Settings.now = millis
   if (situation.timezone) Settings.defaultZone = situation.timezone
   try {
-    vm.runInContext(`__run(async function () {${code}\n})`, context, { timeout: 2000 })
+    vm.runInContext(`__run(async function () {${code}\n})`, context, { timeout: 1000 })
   } catch (error) {
     failed((error as Error).message) // doesn't compile, or never ends
   } finally {
