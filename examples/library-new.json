@@ -1,0 +1,185 @@
+{
+  "name": "Town library",
+  "nodes": [
+    {
+      "id": "new-request",
+      "name": "New request",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "path": "book-request",
+        "httpMethod": "POST"
+      }
+    },
+    {
+      "id": "write-question",
+      "name": "Write question",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const { reader, title, price } = $input.first().json.body;\nreturn [{ json: { reader, title, price, question: `Does \"${title}\" fit a small town library? Answer as JSON: {\"fits\": true or false, \"reason\": \"...\"}` } }];"
+      }
+    },
+    {
+      "id": "ask-model",
+      "name": "Ask model",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://model.example/answer",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { question: $json.question } }}"
+      }
+    },
+    {
+      "id": "read-answer",
+      "name": "Read answer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const LIMIT = 40;\nconst request = $('Write question').first().json;\nlet answer = null;\ntry { answer = JSON.parse($input.first().json.text); } catch {}\nif (typeof answer?.fits !== 'boolean') {\n  return [{ json: { title: request.title, buy: false, text: `Someone at the library will look at \"${request.title}\".` } }];\n}\nconst buy = answer.fits && request.price <= LIMIT;\nconst why = answer.fits ? 'it costs too much' : answer.reason;\nreturn [{ json: { title: request.title, buy, text: buy ? `We'll buy \"${request.title}\".` : `Sorry, no: ${why}` } }];"
+      }
+    },
+    {
+      "id": "tell-reader",
+      "name": "Tell reader",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "chatId": "={{ $('Write question').first().json.reader }}",
+        "text": "={{ $json.text }}"
+      }
+    },
+    {
+      "id": "every-morning",
+      "name": "Every morning",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "get-loans",
+      "name": "Get loans",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "url": "https://library.example/loans"
+      }
+    },
+    {
+      "id": "late-books",
+      "name": "Late books",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const days = $today.diff(DateTime.fromISO($json.due), 'days').days;\nif (days <= 0) return null;\nreturn { json: { ...$json, days } };"
+      }
+    }
+  ],
+  "connections": {
+    "New request": {
+      "main": [
+        [
+          {
+            "node": "Write question",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write question": {
+      "main": [
+        [
+          {
+            "node": "Ask model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask model": {
+      "main": [
+        [
+          {
+            "node": "Read answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read answer": {
+      "main": [
+        [
+          {
+            "node": "Tell reader",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every morning": {
+      "main": [
+        [
+          {
+            "node": "Get loans",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get loans": {
+      "main": [
+        [
+          {
+            "node": "Late books",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
