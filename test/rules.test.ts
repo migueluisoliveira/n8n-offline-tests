@@ -10,6 +10,7 @@ test('every kind of rule is taken out', () => {
   assert.deepEqual(changed('return a ?? b'), ['??, only the left side -> return (a)', '??, only the right side -> return (b)'])
   assert.deepEqual(['<', '<=', '>', '>='].flatMap((o) => changed(`return a ${o} b`)), ['< becomes <= -> return a <= b', '<= becomes < -> return a < b', '> becomes >= -> return a >= b', '>= becomes > -> return a > b'])
   assert.deepEqual(changed('return a.trim()'), ['without .trim() -> return a'])
+  assert.deepEqual(changed('a.sort()'), ['line taken out -> ;'])
   assert.deepEqual(changed('return a.b?.slice(0, 2)'), ['without .slice() -> return a.b'])
 })
 

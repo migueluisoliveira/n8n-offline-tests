@@ -25,17 +25,17 @@ export async function readSuite(file: string): Promise<Suite> {
   const names = written.cases.map((c) => c.name)
   const twice = names.find((name, i) => names.indexOf(name) !== i)
   if (twice) throw new Error(`two cases are called "${twice}"`)
-  return { new: read(written.new), ...(written.old && { old: read(written.old) }), ...(written.timezone && { timezone: written.timezone }), cases: written.cases }
+  return { new: read(written.new), old: written.old === undefined ? undefined : read(written.old), timezone: written.timezone, cases: written.cases }
 }
 
-const messageOf = (error: unknown) => String((error as Error)?.message ?? error).trim().split('\n')[0]!
+const messageOf = (error: unknown) => (error as Error).message.replace(/\s+/g, ' ').trim()
 
 export function outcomeOf(workflow: Workflow, c: Case, timezone?: string): Outcome {
   if (!c.check === !c.stops) return { is: 'broken', why: 'a case needs either "check" or "stops"' }
   try {
     // A node that only the other version has is no mistake. judge() sees to names that neither has.
     const nodes = Object.fromEntries(Object.entries(c.nodes ?? {}).filter(([name]) => workflow.nodes.some((n) => n.name === name)))
-    const result = runNode(workflow, c.node, { ...c, nodes, ...(timezone && { timezone }) })
+    const result = runNode(workflow, c.node, { ...c, nodes, timezone })
     if ('stops' in result) return c.stops?.test(result.stops) ? { is: 'passes' } : { is: 'stops', why: result.stops }
     if (c.stops) return { is: 'fails', why: `didn't stop with ${c.stops}` }
     const given: unknown = c.check!(result.items, { staticData: result.staticData })
@@ -48,11 +48,11 @@ export function outcomeOf(workflow: Workflow, c: Case, timezone?: string): Outco
   }
 }
 
-const has = (workflow: Workflow | undefined, name: string) => workflow?.nodes.some((n) => n.name === name) ?? false
+const has = (workflow: Workflow | undefined, name: string) => !!workflow?.nodes.some((n) => n.name === name)
 const inWords = (o: Outcome) => (o.is === 'passes' ? 'passes' : o.is === 'broken' ? `can't be judged: ${o.why}` : `${o.is}: ${o.why}`)
 
 export function judge(suite: Suite, c: Case): Verdict {
-  const wrong = (why: string, outcome: Outcome, old?: Outcome): Verdict => ({ case: c, ok: false, new: outcome, ...(old && { old }), why })
+  const wrong = (why: string, outcome: Outcome, old?: Outcome): Verdict => ({ case: c, ok: false, new: outcome, old, why })
   const broken = (why: string) => wrong(why, { is: 'broken', why })
   const unknown = Object.keys(c.nodes ?? {}).find((name) => !has(suite.new, name) && !has(suite.old, name))
   if (unknown) return broken(`gives data for "${unknown}", but there is no such node`)

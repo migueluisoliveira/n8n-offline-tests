@@ -8,7 +8,8 @@ n8n-offline-tests rules <cases.mjs>       takes rules out one at a time and show
 n8n-offline-tests names <workflow.json>   names that are read but don't exist`
 
 const [command, file, ...rest] = process.argv.slice(2)
-const oneLine = (text: string) => { const line = text.replace(/\s+/g, ' '); return line.length > 100 ? line.slice(0, 99) + '…' : line }
+// On one line, and not longer than this.
+const short = (text: string, most: number) => { const line = text.replace(/\s+/g, ' '); return line.length > most ? line.slice(0, most - 1) + '…' : line }
 const say = (line: string) => console.log(line)
 
 // Gives back whether everything is fine.
@@ -28,7 +29,7 @@ async function main(file: string): Promise<boolean> {
   if (command === 'run' || !fine) {
     for (const v of verdicts) {
       say(`${v.ok ? 'ok   ' : 'WRONG'} ${v.case.node}: ${v.case.name}${v.ok && v.old ? ` (old: ${v.old.is})` : ''}`)
-      if (!v.ok) say(`      ${v.why}`)
+      if (!v.ok) say(`      ${short(v.why!, 200)}`)
     }
     for (const { node, reads } of gone) say(`WRONG "${node}" reads "${reads}", which doesn't exist in the new version`)
     say(`\n${verdicts.length} cases, ${wrong} wrong${gone.length ? `, ${gone.length} missing name${gone.length > 1 ? 's' : ''}` : ''}`)
@@ -36,12 +37,12 @@ async function main(file: string): Promise<boolean> {
     return fine
   }
   const result = unnoticed(suite)
-  for (const u of result.unnoticed) say(`${u.node}, line ${u.line}: ${u.what}\n      ${oneLine(u.text)}`)
+  for (const u of result.unnoticed) say(`${u.node}, line ${u.line}: ${u.what}\n      ${short(u.text, 100)}`)
   say(`${result.unnoticed.length ? '\n' : ''}${result.tried} rules taken out, ${result.unnoticed.length} not noticed by any case`)
   return !result.unnoticed.length
 }
 
-if (!['run', 'rules', 'names'].includes(command ?? '') || !file || rest.length) {
+if (!['run', 'rules', 'names'].includes(command!) || !file || rest.length) {
   console.error(usage)
   process.exitCode = 2
 } else {

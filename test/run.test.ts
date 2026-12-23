@@ -42,7 +42,8 @@ test('"now" without an offset is in the timezone of the cases, and today starts 
   const at = { now: '2026-07-01T00:30', timezone: 'Europe/Lisbon' }
   assert.equal(value('new Date().toISOString()', at), '2026-06-30T23:30:00.000Z')
   assert.equal(value('$today.toISO()', at), '2026-07-01T00:00:00.000+01:00')
-  assert.equal(value(`DateTime.fromISO('2026-07-01').toISO()`, at), '2026-07-01T00:00:00.000+01:00')
+  assert.equal(value(`DateTime.fromISO('2026-07-01').toISO()`, { ...at, timezone: 'Asia/Tokyo' }), '2026-07-01T00:00:00.000+09:00')
+  assert.equal(value('new Date().toISOString()', { now: at.now }), '2026-07-01T00:30:00.000Z')
 })
 
 test('the clock of one case does not stay for the next', () => {
@@ -124,10 +125,17 @@ test('lists are lists and errors are errors inside the code', () => {
   assert.equal(value(`(() => { try { $('Nope') } catch (e) { return e instanceof Error } })()`), true)
 })
 
+test('$items reads the input, or a node by name', () => {
+  assert.deepEqual(value(`[$items().length, $items('Before').length]`, { input: [{}, {}], nodes: { Before: [{}, {}, {}] } }), [2, 3])
+})
+
 test('only JavaScript Code nodes can run', () => {
   assert.throws(() => runNode(make({}, { Before: {} }), 'Before'), /not a Code node/)
   assert.throws(() => runNode(make({}), 'It'), /no node "It"/)
   const python = make({ It: '' })
   python.nodes[0]!.parameters.language = 'python'
   assert.throws(() => runNode(python, 'It'), /not JavaScript/)
+  const said = make({ It: 'return []' })
+  said.nodes[0]!.parameters.language = 'javaScript'
+  assert.deepEqual(runNode(said, 'It'), { items: [], staticData: {} })
 })

@@ -53,7 +53,6 @@ const itemKeys = new Set(['json', 'binary', 'pairedItem', 'error'])
 // What n8n says about the shape of what the code gives back, in its own words. See real/answers.json.
 function wrongList(value: unknown): string | undefined {
   if (value === null) return
-  if (!isObject(value)) return "Code doesn't return items properly"
   const list = Array.isArray(value) ? value : [value]
   if (list.some((item) => !isObject(item) || Array.isArray(item))) return "Code doesn't return items properly"
   if (!list.some((item) => 'json' in item)) return
@@ -183,16 +182,13 @@ function runOnce(workflow: Workflow, code: string, situation: Situation, input: 
   ) as (...all: unknown[]) => void
   start(millis, { helpers }, done, failed)
 
-  const [before, zone] = [Settings.now, Settings.defaultZone]
-  if (instant !== undefined) Settings.now = millis
-  if (situation.timezone) Settings.defaultZone = situation.timezone
+  // For all of luxon in this process. The next case sets its own.
+  Settings.now = () => instant ?? 0
+  Settings.defaultZone = situation.timezone ?? 'utc'
   try {
     vm.runInContext(`__run(async function () {${code}\n})`, context, { timeout: 1000 })
   } catch (error) {
     failed((error as Error).message) // doesn't compile, or never ends
-  } finally {
-    Settings.now = before
-    Settings.defaultZone = zone
   }
   if (broken) throw broken
   if (!settled) throw new BrokenCase('the code waits for something that never comes')

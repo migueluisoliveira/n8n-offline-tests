@@ -23,12 +23,14 @@ test('a missing name the old version already had is not blamed on the change', (
   const w = one(`return $('Nope').all()`)
   assert.deepEqual(newlyMissing({ old: w, new: w, cases: [] }), [])
   assert.deepEqual(newlyMissing({ new: w, cases: [] }), [{ node: 'It', reads: 'Nope' }])
+  const more = make({ It: `$('Nope'); $('Gone')`, Too: `$('Nope')` }, { Before: {} })
+  assert.deepEqual(newlyMissing({ old: w, new: more, cases: [] }), [{ node: 'It', reads: 'Gone' }, { node: 'Too', reads: 'Nope' }])
 })
 
 test('the old version has to do what the case says', () => {
   assert.equal(verdict(gives(1), gives(2), { check: isTwo, old: 'fails' }).ok, true)
   assert.equal(verdict(gives(2), gives(2), { check: isTwo, old: 'passes' }).ok, true)
-  wrong(verdict(gives(2), gives(2), { check: isTwo, old: 'fails' }), /should have failed, but it passes/)
+  wrong(verdict(gives(2), gives(2), { check: isTwo, old: 'fails' }), /should have failed, but it passes$/)
   wrong(verdict(gives(1), gives(2), { check: isTwo, old: 'passes' }), /should have passed, but it fails/)
   wrong(verdict(gives(1), gives(2), { check: isTwo }), /doesn't say what the old version does/)
   wrong(verdict(gives(2), gives(1), { check: isTwo, old: 'passes' }), /the new version fails/)
@@ -39,7 +41,7 @@ test('old code that stops does not count as "fails"', () => {
   wrong(verdict(stops, gives(2), { check: isTwo, old: 'fails' }), /should have failed, but it stops: no title/)
   assert.equal(verdict(stops, gives(2), { check: isTwo, old: /no title/ }).ok, true)
   wrong(verdict(stops, gives(2), { check: isTwo, old: /cut off/ }), /should have stopped with \/cut off\/, but it stops: no title/)
-  wrong(verdict(gives(1), gives(2), { check: isTwo, old: /no title/ }), /but it fails/)
+  wrong(verdict(gives(1), gives(2), { check: isTwo, old: /Expected values/ }), /but it fails/)
 })
 
 test('old code that only trips over a broken case does not count as "fails"', () => {
@@ -68,7 +70,7 @@ test('a case without a check, or with two, is broken', () => {
 
 test('a name in the case that neither version has is a mistake, one that only the other has is not', () => {
   wrong(verdict(gives(2), gives(2), { nodes: { Befor: [] }, check: isTwo, old: 'passes' }), /gives data for "Befor"/)
-  wrong(verdict(gives(2), gives(2), { node: 'Itt', check: isTwo, old: 'passes' }), /no node "Itt"/)
+  wrong(verdict(gives(2), gives(2), { node: 'Itt', check: isTwo, old: 'passes' }), /^there is no node "Itt"/)
   const read = (name: string) => make({ It: `return [{ json: { v: $('${name}').first().json.v } }]`, [name]: '' })
   const c: Case = { name: 'x', node: 'It', nodes: { Question: [{ v: 2 }], 'Write question': [{ v: 2 }] }, check: isTwo, old: 'passes' }
   assert.equal(judge({ old: read('Write question'), new: read('Question'), cases: [c] }, c).ok, true)
