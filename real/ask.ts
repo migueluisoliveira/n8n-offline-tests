@@ -1,7 +1,7 @@
 // Asks a real n8n, in a throwaway Docker container without network, what it does with each snippet. Writes answers.json.
 // With --check it writes nothing and fails if an answer has changed.
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { snippets } from './snippets.ts'
@@ -25,6 +25,7 @@ for (const [name, { code, each }] of Object.entries(snippets))
   add('Seed', name, 'code', { jsCode: code, ...(each && { mode: 'runOnceForEachItem' }) }, { onError: 'continueErrorOutput' })
 
 const dir = mkdtempSync(join(tmpdir(), 'ask-n8n-'))
+chmodSync(dir, 0o755) // On Linux the user in the container is another one, and mkdtemp lets only the owner in.
 writeFileSync(join(dir, 'workflow.json'), JSON.stringify([{ id: 'snippets', name: 'Snippets', active: false, nodes, connections, settings: { executionOrder: 'v1', timezone: 'Europe/Lisbon' } }]))
 const script = 'n8n import:workflow --input=/w/workflow.json >&2 && n8n execute --id=snippets --rawOutput'
 const run = spawnSync('docker', ['run', '--rm', '--network', 'none', '-v', `${dir}:/w:ro`, '--entrypoint', 'sh', `n8nio/n8n:${version}`, '-c', script], { encoding: 'utf8', maxBuffer: 1e8, timeout: 180_000 })
